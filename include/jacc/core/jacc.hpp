@@ -1,8 +1,7 @@
 #pragma once
 
-#include <iostream>
-
 enum class JACCCommand {
+    UNKNOWN,
     HELP,
     VERSION,
     CREATE_BASE,
@@ -12,10 +11,14 @@ enum class JACCCommand {
     CREATE_GTK3,
     CREATE_GTK4,
     CREATE_QT,
-    UNKNOWN,
 };
 
-class JACC {
-    public:
-        static void run(int argc, char* argv[]);
+enum class JACCLanguage {
+    UNKNOWN,
+    C,
+    CPP,
+};
+
+namespace JACC {
+    int run(int argc, char* argv[]);
 };

@@ -4,13 +4,12 @@
 #include <vector>
 
 enum class PackageManager {
+    UNKNOWN,
     APT,
     DNF,
     PACMAN,
     ZYPPER,
-    UNKNOWN,
 };
-
 
 class linuxCommand {
     public:

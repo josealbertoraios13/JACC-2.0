@@ -3,8 +3,11 @@ project(jacc LANGUAGES CXX)
 
 add_executable(jacc 
     src/main.cpp
+    src/core/jacc.cpp
     src/cli/argument_parser.cpp
-    src/cli/command.cpp
+    src/cli/cli.cpp
+    src/core/project.cpp
+    src/plataform/linux.cpp
 )
 
 target_include_directories(jacc PRIVATE ${CMAKE_SOURCE_DIR}/include)

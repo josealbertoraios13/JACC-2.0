@@ -1,4 +1,4 @@
-#include "include/jacc/plataform/linux.hpp"
+#include "jacc/plataform/linux.hpp"
 
 #include <fstream>
 #include <cstdio>
@@ -86,7 +86,7 @@ void linuxCommand::downloadDependencies(const std::vector<std::string>& dependen
         execvp(argv[0], argv.data());
 
         perror("execvp failed");
-        _exit(127);
+        _exit(EXIT_FAILURE);
     }
 
     int status;
@@ -101,9 +101,5 @@ void linuxCommand::downloadDependencies(const std::vector<std::string>& dependen
 }
 
 void linuxCommand::buildProject() {
-    
-}
 
-void linuxCommand::gitInit() {
-    
 }

@@ -1,7 +1,5 @@
-#include <iostream>
-#include "jacc/cli/argument_parser.hpp"
+#include "jacc/core/jacc.hpp"
 
-int main(int argc, char *argv[]){
-    JACC::run(argc, argv);
-    return 0;
+int main(int argc, char *argv[]) {
+    return JACC::run(argc, argv);
 }

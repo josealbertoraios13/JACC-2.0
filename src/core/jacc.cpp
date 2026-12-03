@@ -1,22 +1,38 @@
-#include "include/jacc/core/jacc.hpp"
-#include "include/jacc/cli/argument_parser.hpp"
-#include "include/jacc/cli/command.hpp"
-#include "include/jacc/core/project_creator.hpp"
+#include "jacc/core/jacc.hpp"
 
-void JACC::run(int argc, char* argv[]) {
-    auto [command, projectName] = ArgumentParser::execute(argc, argv);
+#include <cstdlib>
+#include <exception>
+#include <iostream>
 
-    if (command == JACCCommand::HELP || command == JACCCommand::VERSION || command == JACCCommand::UNKNOWN) {
-        Command::execute(command);
-        return;
+#include "jacc/cli/argument_parser.hpp"
+#include "jacc/cli/cli.hpp"
+#include "jacc/core/project.hpp"
+
+namespace {
+    bool isInformationCommand(JACCCommand command) {
+        return command == JACCCommand::HELP || command == JACCCommand::VERSION;
     }
+}
 
-    try
-    {
-        ProjectCreator::createProject(command, projectName);
-    }
-    catch(const std::exception& e)
-    {
-        std::cerr << e.what() << '\n';
+int JACC::run(int argc, char* argv[]) {
+    try {
+        ParsedArguments parsedArgs = ArgumentParser::parser(argc, argv);
+
+        if (parsedArgs.command == JACCCommand::UNKNOWN) {
+            CLI::execute(parsedArgs.command);
+            return EXIT_FAILURE;
+        }
+
+        if (isInformationCommand(parsedArgs.command)) {
+            CLI::execute(parsedArgs.command);
+        } else { 
+            Project::create(parsedArgs.command, parsedArgs.language, parsedArgs.projectName);
+        }
+
+        return EXIT_SUCCESS;
+
+    } catch (const std::exception& exception) {
+        std::cerr << "Error: " << exception.what() << '\n';
+        return EXIT_FAILURE;
     }
 }
