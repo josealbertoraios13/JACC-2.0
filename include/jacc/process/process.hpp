@@ -4,5 +4,5 @@
 #include <vector>
 
 namespace Process {
-    void executeCommand(const std::vector<std::string>& command);
+    void executeCommand(std::vector<std::string> command);
 }

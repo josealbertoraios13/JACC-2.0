@@ -1,12 +1,10 @@
 #include "jacc/plataform/linux.hpp"
 
 #include <fstream>
-#include <cstdio>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <unistd.h>
 #include <vector>
 #include <string>
+
+#include "jacc/process/process.hpp"
 
 PackageManager linuxCommand::detectPackageManager() {
     std::ifstream file("/etc/os-release");
@@ -68,36 +66,7 @@ void linuxCommand::downloadDependencies(const std::vector<std::string>& dependen
 
     args.insert(args.end(), dependencies.begin(), dependencies.end());
 
-    pid_t pid = fork();
-
-    if (pid == -1) {
-        throw std::runtime_error("Failed to create child process.");
-    }
-
-    if (pid == 0) {
-        std::vector<char*> argv;
-
-        for (auto& arg : args) {
-            argv.push_back(arg.data());
-        }
-
-        argv.push_back(nullptr);
-
-        execvp(argv[0], argv.data());
-
-        perror("execvp failed");
-        _exit(EXIT_FAILURE);
-    }
-
-    int status;
-
-    if (waitpid(pid, &status, 0) == -1) {
-        throw std::runtime_error("Failed to wait for child process.");
-    }
-
-    if (!WIFEXITED(status) || WEXITSTATUS(status) != 0) {
-        throw std::runtime_error("Failed to install dependencies.");
-    }
+    Process::executeCommand(args);
 }
 
 void linuxCommand::buildProject() {

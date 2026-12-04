@@ -8,6 +8,7 @@ add_executable(jacc
     src/cli/cli.cpp
     src/core/project.cpp
     src/plataform/linux.cpp
+    src/process/process.cpp
 )
 
 target_include_directories(jacc PRIVATE ${CMAKE_SOURCE_DIR}/include)
