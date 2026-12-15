@@ -1,5 +1,10 @@
 {
     "C_Cpp.codeAnalysis.clangTidy.checks.disabled": [
         "readability-identifier-length"
-    ]
+    ],
+    "editor.inlineSuggest.enabled": true,
+    "github.copilot.enable": {
+        "*": true,
+        "cpp": true
+    }
 }

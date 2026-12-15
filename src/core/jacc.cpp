@@ -6,7 +6,7 @@
 
 #include "jacc/cli/argument_parser.hpp"
 #include "jacc/cli/cli.hpp"
-#include "jacc/core/project.hpp"
+#include "jacc/project/project.hpp"
 
 namespace {
     bool isInformationCommand(JACCCommand command) {

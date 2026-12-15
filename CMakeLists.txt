@@ -6,7 +6,7 @@ add_executable(jacc
     src/core/jacc.cpp
     src/cli/argument_parser.cpp
     src/cli/cli.cpp
-    src/core/project.cpp
+    src/project/project.cpp
     src/plataform/linux.cpp
     src/process/process.cpp
 )
