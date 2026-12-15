@@ -1,6 +1,13 @@
 #pragma once
 
-// This 
-namespace CPP_Project{
-    
+#include <string>
+
+namespace CPP_Projects{
+    void createCPPBaseProject(const std::string& projectName);
+
+    void createCPPNcursesProject(const std::string& projectName);
+
+    void createCPPGtk3Project(const std::string& projectName);
+
+    void createCPPGtk4Project(const std::string& projectName);
 }
