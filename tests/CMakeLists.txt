@@ -9,6 +9,7 @@ FetchContent_MakeAvailable(googletest)
 
 add_executable(jacc_tests
     cli/argument_parser_tests.cpp
+    ${PROJECT_SOURCE_DIR}/src/cli/argument_parser.cpp
 )
 
 target_include_directories(jacc_tests
@@ -17,7 +18,6 @@ target_include_directories(jacc_tests
 )
 
 target_link_libraries(jacc_tests
-    PRIVATE
     GTest::gtest_main
 )
 
