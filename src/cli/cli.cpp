@@ -24,11 +24,32 @@ void CLI::execute(JACCCommand command) {
 }
 
 void CLI::displayHelp() {
-    std::cout << 
-        "Usage: jacc [options]\n"
+    std::cout <<
+        "Usage:\n"
+        "  jacc [options]\n"
+        "  jacc --create <language> <project> [project-name]\n"
+        "\n"
         "Options:\n"
-        "  -h, --help     Show this help message\n"
-        "  -v, --version  Show version information\n";
+        "  -h, --help                 Show this help message\n"
+        "  -v, --version              Show version information\n"
+        "  -c, --create               Create a new project\n"
+        "\n"
+        "Languages:\n"
+        "  c                          Create a C project\n"
+        "  cpp                        Create a C++ project\n"
+        "\n"
+        "Projects:\n"
+        "  base                       Base project\n"
+        "  ncurses                    Ncurses project\n"
+        "  sdl                        SDL project\n"
+        "  opengl                     OpenGL project\n"
+        "  gtk3                       GTK3 project\n"
+        "  gtk4                       GTK4 project\n"
+        "  qt                         Qt project\n"
+        "\n"
+        "Examples:\n"
+        "  jacc --create c base\n"
+        "  jacc -c cpp qt MyProject\n";
 }
 
 void CLI::displayVersion() {
