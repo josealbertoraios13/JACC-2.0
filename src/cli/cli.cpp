@@ -16,7 +16,7 @@ void CLI::execute(JACCCommand command) {
             displayVersion();
             break;
         default:
-            displayError("Unknown command. Use --help for usage information.");
+            throw std::invalid_argument("Unknown command. Use --help for usage information.");
             break;
     }
 }
@@ -31,10 +31,6 @@ void CLI::displayHelp() {
 
 void CLI::displayVersion() {
     std::cout << "jacc version 1.0.0\n";
-}
-
-void CLI::displayError(const std::string& message) {
-    std::cerr << "Error: " << message << '\n';
 }
 
 void CLI::buildProject() {

@@ -4,6 +4,7 @@
 #include <string_view>
 #include <vector>
 #include <initializer_list>
+#include <stdexcept>
 
 #include "jacc/core/jacc.hpp"
 #include "jacc/cli/argument_parser.hpp"
@@ -32,8 +33,7 @@ namespace {
 
 // ####################### Unit Tests ######################## //
 
-// Base Project Parser
-
+// Parses a C base project
 TEST(BaseProjectInC, argumentParser){
     std::string_view projectName = DefaultProjectNameArgument::BASE_PROJECT_NAME_IN_C;
 
@@ -44,8 +44,7 @@ TEST(BaseProjectInC, argumentParser){
     EXPECT_EQ(result.projectName, projectName);
 }
 
-// Ncurses Project Parser
-
+// Parses a C ncurses project
 TEST(NcursesProjectInC, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::NCURSES_PROJECT_NAME_IN_C;
     
@@ -56,8 +55,8 @@ TEST(NcursesProjectInC, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
-// SDL Project Parser
 
+// Parses a C SDL project
 TEST(SDLProjectInC, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::SDL_PROJECT_NAME_IN_C;
     
@@ -68,8 +67,7 @@ TEST(SDLProjectInC, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
-// OpenGL Project Parser
-
+// Parses a C OpenGL project
 TEST(OpenGlProjectInC, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::OPENGL_PROJECT_NAME_IN_C;
 
@@ -80,8 +78,7 @@ TEST(OpenGlProjectInC, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
-// Gtk3 Project Parser
-
+// Parses a C GTK3 project
 TEST(Gtk3ProjectInC, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::GTK3_PROJECT_NAME_IN_C;
 
@@ -92,8 +89,7 @@ TEST(Gtk3ProjectInC, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
-// Gtk4 Project Parser
-
+// Parses a C GTK4 project
 TEST(Gtk4ProjectInC, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::GTK4_PROJECT_NAME_IN_C;
 
@@ -104,8 +100,7 @@ TEST(Gtk4ProjectInC, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
-// Qt Project Parser
-
+// Parses a C Qt project
 TEST(QtProjectInC, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::QT_PROJECT_NAME_IN_C;
 
@@ -116,8 +111,7 @@ TEST(QtProjectInC, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
-// C++ Project Parser
-
+// Parses a C++ base project
 TEST(BaseProjectInCpp, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::BASE_PROJECT_NAME_IN_CPP;
 
@@ -128,6 +122,7 @@ TEST(BaseProjectInCpp, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
+// Parses a C++ ncurses project
 TEST(NcursesProjectInCpp, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::NCURSES_PROJECT_NAME_IN_CPP;
 
@@ -138,6 +133,7 @@ TEST(NcursesProjectInCpp, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
+// Parses a C++ SDL project
 TEST(SDLProjectInCpp, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::SDL_PROJECT_NAME_IN_CPP;
 
@@ -148,6 +144,7 @@ TEST(SDLProjectInCpp, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
+// Parses a C++ OpenGL project
 TEST(OpenGlProjectInCpp, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::OPENGL_PROJECT_NAME_IN_CPP;
 
@@ -158,6 +155,7 @@ TEST(OpenGlProjectInCpp, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
+// Parses a C++ GTK3 project
 TEST(Gtk3ProjectInCpp, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::GTK3_PROJECT_NAME_IN_CPP;
 
@@ -168,6 +166,7 @@ TEST(Gtk3ProjectInCpp, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
+// Parses a C++ GTK4 project
 TEST(Gtk4ProjectInCpp, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::GTK4_PROJECT_NAME_IN_CPP;
 
@@ -178,6 +177,7 @@ TEST(Gtk4ProjectInCpp, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
+// Parses a C++ Qt project
 TEST(QtProjectInCpp, argumentParser) {
     std::string_view projectName = DefaultProjectNameArgument::QT_PROJECT_NAME_IN_CPP;
 
@@ -188,6 +188,7 @@ TEST(QtProjectInCpp, argumentParser) {
     EXPECT_EQ(result.projectName, projectName);
 }
 
+// Parses the long help command
 TEST(HelpCommand, longArgumentParser) {
     ParsedArguments result = parseArguments({"jacc", "--help"});
 
@@ -196,6 +197,7 @@ TEST(HelpCommand, longArgumentParser) {
     EXPECT_TRUE(result.projectName.empty());
 }
 
+// Parses the short help command
 TEST(HelpCommand, shortArgumentParser) {
     ParsedArguments result = parseArguments({"jacc", "-h"});
 
@@ -204,6 +206,7 @@ TEST(HelpCommand, shortArgumentParser) {
     EXPECT_TRUE(result.projectName.empty());
 }
 
+// Parses the long version command
 TEST(VersionCommand, longArgumentParser) {
     ParsedArguments result = parseArguments({"jacc", "--version"});
 
@@ -212,10 +215,44 @@ TEST(VersionCommand, longArgumentParser) {
     EXPECT_TRUE(result.projectName.empty());
 }
 
+// Parses the short version command
 TEST(VersionCommand, shortArgumentParser) {
     ParsedArguments result = parseArguments({"jacc", "-v"});
 
     EXPECT_EQ(result.command, JACCCommand::VERSION);
     EXPECT_EQ(result.language, JACCLanguage::UNKNOWN);
     EXPECT_TRUE(result.projectName.empty());
+}
+
+// Reports an unknown command and recommends help
+TEST(UnknownCommand, exceptionIncludesHelpRecommendation) {
+    try {
+        parseArguments({"jacc", "invalid"});
+        FAIL() << "Expected std::invalid_argument";
+    } catch (const std::invalid_argument& error) {
+        EXPECT_STREQ(error.what(),
+                     "Unknown command 'invalid'. Use --help or -h for usage information.");
+    }
+}
+
+// Reports an unknown language and recommends help
+TEST(UnknownLanguage, exceptionIncludesHelpRecommendation) {
+    try {
+        parseArguments({"jacc", "--create", "invalid", "base", "Project"});
+        FAIL() << "Expected std::invalid_argument";
+    } catch (const std::invalid_argument& error) {
+        EXPECT_STREQ(error.what(),
+                     "Unknown language 'invalid'. Use --help or -h for usage information.");
+    }
+}
+
+// Reports an unknown project and recommends help
+TEST(UnknownProject, exceptionIncludesHelpRecommendation) {
+    try {
+        parseArguments({"jacc", "--create", "c", "invalid", "Project"});
+        FAIL() << "Expected std::invalid_argument";
+    } catch (const std::invalid_argument& error) {
+        EXPECT_STREQ(error.what(),
+                     "Unknown project 'invalid'. Use --help or -h for usage information.");
+    }
 }

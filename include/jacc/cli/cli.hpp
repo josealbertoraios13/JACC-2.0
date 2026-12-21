@@ -9,7 +9,6 @@ namespace CLI {
 
     void displayHelp();
     void displayVersion();
-    void displayError(const std::string& message);
 
     void buildProject();
     void gitInit();
