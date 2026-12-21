@@ -1,11 +1,9 @@
 #include "jacc/cli/argument_parser.hpp"
+#include "jacc/cli/cli.hpp"
 
 #include <iostream>
 #include <stdexcept>
 namespace {
-    constexpr std::string_view HELP_RECOMMENDATION =
-        " Use --help or -h for usage information.";
-
     bool isHelpCommand(std::string_view command) {
         return command == ArgumentParserConstants::HELP_LONG || command == ArgumentParserConstants::HELP_SHORT;
     }
@@ -66,8 +64,8 @@ namespace {
 ParsedArguments ArgumentParser::parser(int argc, char* argv[]) {
     if (argc < 2) {
         throw std::invalid_argument(
-            "No command provided." +
-            std::string(HELP_RECOMMENDATION));
+            "No command provided. " +
+            std::string(CLIConstants::HELP_RECOMMENDATION));
     }
 
     const std::string_view action = argv[1];
@@ -82,14 +80,14 @@ ParsedArguments ArgumentParser::parser(int argc, char* argv[]) {
     
     if (!isCreateCommand(action)) {
         throw std::invalid_argument(
-            "Unknown command '" + std::string(action) + "'." +
-            std::string(HELP_RECOMMENDATION));
+            "Unknown command '" + std::string(action) + "'. " +
+            std::string(CLIConstants::HELP_RECOMMENDATION));
     }
 
     if (argc < 5) {
         throw std::invalid_argument(
-            "Incomplete create command. Expected: --create <language> <project-type> <project-name>." +
-            std::string(HELP_RECOMMENDATION));
+            "Incomplete create command. Expected: --create <language> <project-type> <project-name>. " +
+            std::string(CLIConstants::HELP_RECOMMENDATION));
     }
 
     const std::string_view language = argv[2];
@@ -100,16 +98,16 @@ ParsedArguments ArgumentParser::parser(int argc, char* argv[]) {
 
     if (langEnum == JACCLanguage::UNKNOWN) {
         throw std::invalid_argument(
-            "Unknown language '" + std::string(language) + "'." +
-            std::string(HELP_RECOMMENDATION));
+            "Unknown language '" + std::string(language) + "'. " +
+            std::string(CLIConstants::HELP_RECOMMENDATION));
     }
 
     const JACCCommand commandEnum = getCommandFromProjectType(projectType);
 
     if (commandEnum == JACCCommand::UNKNOWN) {
         throw std::invalid_argument(
-            "Unknown project '" + std::string(projectType) + "'." +
-            std::string(HELP_RECOMMENDATION));
+            "Unknown project '" + std::string(projectType) + "'. " +
+            std::string(CLIConstants::HELP_RECOMMENDATION));
     }
     
     return {.command = commandEnum, .language = langEnum, .projectName = std::string(projectName)}; 

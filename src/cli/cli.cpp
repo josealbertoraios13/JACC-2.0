@@ -16,7 +16,9 @@ void CLI::execute(JACCCommand command) {
             displayVersion();
             break;
         default:
-            throw std::invalid_argument("Unknown command. Use --help for usage information.");
+            throw std::invalid_argument(
+                "Unknown command. " +
+                std::string(CLIConstants::HELP_RECOMMENDATION));
             break;
     }
 }
