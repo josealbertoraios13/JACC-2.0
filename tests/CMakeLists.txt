@@ -7,6 +7,10 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(googletest)
 
+# Treat GoogleTest as a system dependency
+set_property(TARGET gtest PROPERTY SYSTEM ON)
+set_property(TARGET gtest_main PROPERTY SYSTEM ON)
+
 add_executable(jacc_tests
     cli/argument_parser_tests.cpp
     ${PROJECT_SOURCE_DIR}/src/cli/argument_parser.cpp
@@ -14,11 +18,12 @@ add_executable(jacc_tests
 
 target_include_directories(jacc_tests
     PRIVATE
-    ${PROJECT_SOURCE_DIR}/include
+        ${PROJECT_SOURCE_DIR}/include
 )
 
 target_link_libraries(jacc_tests
-    GTest::gtest_main
+    PRIVATE
+        GTest::gtest_main
 )
 
 include(GoogleTest)

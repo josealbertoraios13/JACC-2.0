@@ -1,4 +1,8 @@
 {
+    "C_Cpp.codeAnalysis.exclude": {
+        "**/build/**": true,
+        "**/_deps/**": true
+    },
     "C_Cpp.codeAnalysis.clangTidy.checks.disabled": [
         "readability-identifier-length"
     ],
