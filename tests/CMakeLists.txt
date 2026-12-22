@@ -7,10 +7,6 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(googletest)
 
-# Treat GoogleTest as a system dependency
-set_property(TARGET gtest PROPERTY SYSTEM ON)
-set_property(TARGET gtest_main PROPERTY SYSTEM ON)
-
 add_executable(jacc_tests
     cli/argument_parser_tests.cpp
     ${PROJECT_SOURCE_DIR}/src/cli/argument_parser.cpp

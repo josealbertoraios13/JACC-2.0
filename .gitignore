@@ -113,3 +113,5 @@ coverage/
 
 .jacc/
 jacc.local.*
+
+.clang-tidy
