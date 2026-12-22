@@ -4,6 +4,7 @@
 #include <stdexcept>
 #include <vector>
 
+#include "jacc/version.hpp"
 #include "jacc/plataform/linux.hpp"
 #include "jacc/process/process.hpp"
 
@@ -53,7 +54,7 @@ void CLI::displayHelp() {
 }
 
 void CLI::displayVersion() {
-    std::cout << "jacc version 1.0.0\n";
+    std::cout << "jacc version" << JACC_VERSION << "\n";
 }
 
 void CLI::buildProject() {
