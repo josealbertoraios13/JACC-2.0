@@ -1,0 +1,5 @@
+PARA COMPACTAR FOI USADO:
+tar -cf - base/ | zstd -3 -o base.tar.zst
+
+PARA DESCOMPACTAR FOI USADO:
+tar --zstd -xf base.tar.zst

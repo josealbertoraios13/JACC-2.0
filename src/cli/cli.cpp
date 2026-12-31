@@ -1,7 +1,6 @@
 #include "jacc/cli/cli.hpp"
 
 #include <iostream>
-#include <stdexcept>
 #include <vector>
 
 #include "jacc/version.hpp"

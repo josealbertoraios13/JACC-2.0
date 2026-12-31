@@ -11,11 +11,10 @@ enum class PackageManager {
     ZYPPER,
 };
 
-class linuxCommand {
-    public:
-        static PackageManager detectPackageManager();
-
-        static void downloadDependencies(const std::vector<std::string>& dependencies);
-        static void buildProject();
-        static void gitInit();
-};
+namespace linuxCommand {
+    PackageManager detectPackageManager();
+    
+    void downloadDependencies(const std::vector<std::string>& dependencies);
+    void buildProject(); 
+    void gitInit();
+}

@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(
     jacc 
-    VERSION 0.1.5
+    VERSION 0.5.7
     LANGUAGES CXX
 )
 
@@ -26,7 +26,9 @@ add_executable(jacc
     src/project/c_projects.cpp
     src/project/cpp_projects.cpp
     src/plataform/linux.cpp
+    src/plataform/common/environment.cpp
     src/process/process.cpp
+    src/file_system/file_manager.cpp
 )
 
 target_include_directories(jacc

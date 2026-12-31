@@ -1,6 +1,5 @@
 #pragma once
 
-#include <string>
 #include <string_view>
 
 #include "jacc/core/jacc.hpp"
@@ -15,6 +14,8 @@ namespace CLI {
 
     void displayHelp();
     void displayVersion();
+
+    void notImplemented();
 
     void buildProject();
     void gitInit();

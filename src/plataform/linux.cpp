@@ -1,5 +1,6 @@
 #include "jacc/plataform/linux.hpp"
 
+#include <iostream>
 #include <fstream>
 #include <vector>
 #include <string>
