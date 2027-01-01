@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(
     jacc 
-    VERSION 0.5.13
+    VERSION 0.5.34
     LANGUAGES CXX
 )
 
@@ -22,10 +22,9 @@ add_executable(jacc
     src/cli/argument_parser.cpp
     src/cli/cli.cpp
     src/project/project.cpp
-    src/project/c_projects.cpp
-    src/project/cpp_projects.cpp
     src/plataform/linux.cpp
-    src/plataform/common/environment.cpp
+    src/utils/environment.cpp
+    src/utils/tar_zst.cpp
     src/process/process.cpp
 )
 

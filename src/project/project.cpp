@@ -3,133 +3,69 @@
 #include <iostream>
 #include <ostream>
 #include <stdexcept>
+#include <filesystem>
 
 #include "jacc/project/cpp_projects.hpp"
 #include "jacc/project/c_projects.hpp"
+#include "jacc/utils/environment.hpp"
+#include "jacc/utils/tar_zst.hpp"
+
+namespace fs = std::filesystem;
 
 namespace{
-    void createBaseProject(JACCLanguage enumLanguage, const std::string& projectName) {
+    std::string getProjectLanguagePath(JACCLanguage enumLanguage) {
         switch (enumLanguage) {
             case JACCLanguage::C:
-                C_Projects::createCBaseProject(projectName);
-                break;
+                return "/templates/c";
             case JACCLanguage::CPP:
-                CPP_Projects::createCPPBaseProject(projectName);
-                break;
+                return "/templates/cpp";
             default:
-                throw std::invalid_argument("Invalid language project.");
-                break;
+                throw std::invalid_argument("Invalid language specified");
         }
     }
 
-    void createNcursesProject(JACCLanguage enumLanguage, const std::string& projectName) {
-        switch (enumLanguage) {
-            case JACCLanguage::C:
-                C_Projects::createCNcursesProject(projectName);
-                break;
-            case JACCLanguage::CPP:
-                CPP_Projects::createCPPNcursesProject(projectName);
-                break;
+    std::string getProjectTypePath(JACCCommand command) {
+        switch (command) {
+            case JACCCommand::CREATE_BASE:
+                return "/base.tar.zst";
+            case JACCCommand::CREATE_NCURSES:
+                return "/ncurses.tar.zst";
+            case JACCCommand::CREATE_SDL:
+                return "/sdl.tar.zst";
+            case JACCCommand::CREATE_OPENGL:
+                return "/opengl.tar.zst";
+            case JACCCommand::CREATE_GTK3:
+                return "/gtk3.tar.zst";
+            case JACCCommand::CREATE_GTK4:
+                return "/gtk4.tar.zst";
+            case JACCCommand::CREATE_QT:
+                return "/qt.tar.zst";
             default:
-                throw std::invalid_argument("Invalid language project.");
-                break;
+                throw std::invalid_argument("Invalid command specified");
         }
     }
 
-    void createSDLProject(JACCLanguage enumLanguage, const std::string &projectName) {
-        switch (enumLanguage) {
-            case JACCLanguage::C:
-                C_Projects::createCSDLProject(projectName);
-                break;
-            case JACCLanguage::CPP:
-                CPP_Projects::createCPPNcursesProject(projectName);
-                break;
-            default:
-                throw std::invalid_argument("Invalid language project.");
-                break;
-        }
+    fs::path getTemplatePath(JACCCommand command, JACCLanguage enumLanguage) {
+        const char* envName = "JACC_CLI";
+        std::string languagePath = getProjectLanguagePath(enumLanguage);
+        std::string typePath = getProjectTypePath(command);
+
+        return fs::path(Environment::get(envName) + languagePath + typePath);
     }
 
-    void createOpenGLProject(JACCLanguage enumLanguage, const std::string &projectName) {
-        switch (enumLanguage) {
-            case JACCLanguage::C:
-                C_Projects::createCOpenGLProject(projectName);
-                break;
-            case JACCLanguage::CPP:
-                CPP_Projects::createCPPOpenGLProject(projectName);
-                break;
-            default:
-                throw std::invalid_argument("Invalid language project.");
-                break;
-        }
-    }
-
-    void createGtk3Project(JACCLanguage enumLanguage, const std::string& projectName) {
-        switch (enumLanguage) {
-            case JACCLanguage::C:
-                C_Projects::createCGtk3Project(projectName);
-                break;
-            case JACCLanguage::CPP:
-                CPP_Projects::createCPPGtk3Project(projectName);
-                break;
-            default:
-                throw std::invalid_argument("Invalid language project.");
-                break;
-        }
-    }
-
-    void createGtk4Project(JACCLanguage enumLanguage, const std::string& projectName) {
-        switch (enumLanguage) {
-            case JACCLanguage::C:
-                C_Projects::createCGtk4Project(projectName);
-                break;
-            case JACCLanguage::CPP:
-                CPP_Projects::createCPPGtk4Project(projectName);
-                break;
-            default:
-                throw std::invalid_argument("Invalid language project.");
-                break;
-        }
-    }
-
-    void createQtProject(JACCLanguage enumLanguage, const std::string &projectName) {
-        switch (enumLanguage) {
-            case JACCLanguage::C:
-                C_Projects::createCQtProject(projectName);
-                break;
-            case JACCLanguage::CPP:
-                CPP_Projects::createCPPQtProject(projectName);
-                break;
-            default:
-                throw std::invalid_argument("Invalid language project.");
-                break;
-        }
+    void solveDefaultDependencies() {
+        
     }
 }
 
 void Project::create(JACCCommand command, JACCLanguage enumLanguage, const std::string& projectName) {
-    switch (command) {
-        case JACCCommand::CREATE_BASE:
-            createBaseProject(enumLanguage, projectName);
-            break;
-        case JACCCommand::CREATE_NCURSES:
-            createNcursesProject(enumLanguage, projectName);
-            break;
-        case JACCCommand::CREATE_SDL:
-            createSDLProject(enumLanguage, projectName);
-            break;
-        case JACCCommand::CREATE_OPENGL:
-            createOpenGLProject(enumLanguage, projectName);
-            break;
-        case JACCCommand::CREATE_GTK3:
-            createGtk3Project(enumLanguage, projectName);
-            break;
-        case JACCCommand::CREATE_GTK4:
-            createGtk4Project(enumLanguage, projectName);
-            break;
-        case JACCCommand::CREATE_QT:
-            createQtProject(enumLanguage, projectName);
-        default:
-            throw std::invalid_argument("Invalid project type.");
-    }
+    const char* envName = "JACC_CLI";
+
+    fs::path sourcePath = getTemplatePath(command, enumLanguage);
+
+    fs::path destinationPath = fs::current_path();
+
+    TAR_ZST::extract(sourcePath, destinationPath);
+
+    fs::rename(fs::current_path() / "base", fs::current_path() / projectName);
 } 
