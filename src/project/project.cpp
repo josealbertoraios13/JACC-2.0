@@ -1,12 +1,12 @@
 #include "jacc/project/project.hpp"
 
+#include <filesystem>
 #include <iostream>
 #include <ostream>
 #include <stdexcept>
-#include <filesystem>
 
-#include "jacc/project/cpp_projects.hpp"
 #include "jacc/project/c_projects.hpp"
+#include "jacc/project/cpp_projects.hpp"
 #include "jacc/utils/environment.hpp"
 #include "jacc/utils/tar_zst.hpp"
 
@@ -52,10 +52,6 @@ namespace{
 
         return fs::path(Environment::get(envName) + languagePath + typePath);
     }
-
-    void solveDefaultDependencies() {
-        
-    }
 }
 
 void Project::create(JACCCommand command, JACCLanguage enumLanguage, const std::string& projectName) {
@@ -68,4 +64,4 @@ void Project::create(JACCCommand command, JACCLanguage enumLanguage, const std::
     TAR_ZST::extract(sourcePath, destinationPath);
 
     fs::rename(fs::current_path() / "base", fs::current_path() / projectName);
-} 
+}

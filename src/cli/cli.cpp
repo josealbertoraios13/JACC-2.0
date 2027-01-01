@@ -3,9 +3,9 @@
 #include <iostream>
 #include <vector>
 
-#include "jacc/version.hpp"
 #include "jacc/plataform/linux.hpp"
 #include "jacc/process/process.hpp"
+#include "jacc/version.hpp"
 
 void CLI::execute(JACCCommand command) {
     switch (command) {

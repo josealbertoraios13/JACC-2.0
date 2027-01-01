@@ -1,8 +1,9 @@
 #include "jacc/cli/argument_parser.hpp"
-#include "jacc/cli/cli.hpp"
 
 #include <iostream>
 #include <stdexcept>
+
+#include "jacc/cli/cli.hpp"
 namespace {
     bool isHelpCommand(std::string_view command) {
         return command == ArgumentParserConstants::HELP_LONG || command == ArgumentParserConstants::HELP_SHORT;

@@ -1,8 +1,8 @@
 #include "jacc/process/process.hpp"
 
+#include <cstdlib>
 #include <iostream>
 #include <stdexcept>
-#include <cstdlib>
 
 #ifdef _WIN32
     #define NOMINMAX
