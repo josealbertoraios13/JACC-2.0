@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.16)
 
 project(
     jacc 
-    VERSION 0.5.35
+    VERSION 0.5.43 
     LANGUAGES CXX
 )
 
